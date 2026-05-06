@@ -1,0 +1,70 @@
+{% extends "main_templ.html" %}
+
+{% block title %}
+База данных
+{% endblock %}
+
+{% block nav %}
+<div>
+    <h2>Самые высокие здания и сооружения</h2>
+</div>
+<div class="menu">
+    <a class="active" href={{ url_for("create_tables") }}>База данных</a>
+    <a href={{ url_for("create_groups") }}>Статистика</a>
+    <a href={{ url_for("create_buildings") }}>Поиск</a>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="page-flex">
+    <div class="left-panel">
+        <form>
+            <h3>Выберите таблицы</h3>
+            {% for i in range(len(tables)) %}
+            <p>
+                {% if i in tables_checked %}
+                <input type="checkbox" name="tables" value="{{ i }}" checked>
+                {% else %}
+                <input type="checkbox" name="tables" value="{{ i }}">
+                {% endif %}
+                {{ tables[i] }}
+            </p>
+            {% endfor %}
+            <p>
+                <input type="submit" name="submit" value="Показать">
+            </p>
+        </form>
+    </div>
+
+    <div class="right-panel">
+        {% if 0 in tables_checked %}
+        <div class="table-block">
+            <h3>Страны</h3>
+            {{ macros.render_table(df_country) }}
+        </div>
+        {% endif %}
+
+        {% if 1 in tables_checked %}
+        <div class="table-block">
+            <h3>Города</h3>
+            {{ macros.render_table(df_city) }}
+        </div>
+        {% endif %}
+
+        {% if 2 in tables_checked %}
+        <div class="table-block">
+            <h3>Типы зданий</h3>
+            {{ macros.render_table(df_type) }}
+        </div>
+        {% endif %}
+
+        {% if 3 in tables_checked %}
+        <div class="table-block">
+            <h3>Здания и сооружения</h3>
+            {{ macros.render_table(df_building) }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,160 @@
+body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+header {
+    padding: 10px;
+    border-bottom: 1px solid black;
+}
+
+h2 {
+    margin: 0 0 10px 0;
+}
+
+a {
+    margin-right: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.menu a.active {
+    font-weight: bold;
+}
+
+.content {
+    padding: 10px;
+}
+
+.left-panel {
+    float: left;
+    width: 300px;
+    padding: 10px;
+    border: 1px solid black;
+    margin-right: 10px;
+}
+
+.right-panel {
+    margin-left: 330px;
+}
+
+.table-block {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid black;
+}
+
+h3 {
+    margin-top: 0;
+}
+
+input {
+    padding: 4px 8px;
+}
+
+select {
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    margin-top: 10px;
+}
+
+th,
+td {
+    border: 1px solid black;
+    padding: 4px;
+    text-align: left;
+}
+
+th {
+    font-weight: bold;
+}
+
+.chart {
+    width: 100%;
+    margin-bottom: 10px;
+    border: 1px solid black;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+header {
+    padding: 10px;
+    border-bottom: 1px solid black;
+}
+
+h2 {
+    margin: 0 0 10px 0;
+}
+
+a {
+    margin-right: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.menu a.active {
+    font-weight: bold;
+}
+
+.content {
+    padding: 10px;
+}
+
+.left-panel {
+    float: left;
+    width: 300px;
+    padding: 10px;
+    border: 1px solid black;
+    margin-right: 10px;
+}
+
+.right-panel {
+    margin-left: 330px;
+}
+
+.table-block {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid black;
+}
+
+h3 {
+    margin-top: 0;
+}
+
+input {
+    padding: 4px 8px;
+}
+
+select {
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    margin-top: 10px;
+}
+
+th,
+td {
+    border: 1px solid black;
+    padding: 4px;
+    text-align: left;
+}
+
+th {
+    font-weight: bold;
+}
+
+.chart {
+    width: 100%;
+    margin-bottom: 10px;
+    border: 1px solid black;
+}
+

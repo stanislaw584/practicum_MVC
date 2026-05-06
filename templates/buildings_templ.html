@@ -1,0 +1,84 @@
+{% extends "main_templ.html" %}
+
+{% block title %}
+Поиск
+{% endblock %}
+
+{% block nav %}
+<div>
+    <h2>Самые высокие здания и сооружения</h2>
+</div>
+<div class="menu">
+    <a href={{ url_for("create_tables") }}>База данных</a>
+    <a href={{ url_for("create_groups") }}>Статистика</a>
+    <a class="active" href={{ url_for("create_buildings") }}>Поиск</a>
+</div>
+{% endblock %}
+
+{% block content %}
+{% set list = ['Название', 'Тип', 'Страна', 'Город', 'Год', 'Высота'] %}
+<div class="page-flex">
+    <div class="left-panel">
+        <form>
+            <h3>Фильтры</h3>
+
+            <p>
+                <label>Название:</label>
+                <input type="text" name="title" value="{{ p_title }}">
+            </p>
+            <p>
+                <label>Тип:</label>
+                <input type="text" name="type" value="{{ p_type }}">
+            </p>
+            <p>
+                <label>Страна:</label>
+                <input type="text" name="country" value="{{ p_country }}">
+            </p>
+            <p>
+                <label>Город:</label>
+                <input type="text" name="city" value="{{ p_city }}">
+            </p>
+
+            <h3>Фильтр по году</h3>
+            <p>
+                <label>от:</label>
+                <input type="number" name="year_from" value="{{ p_year_from }}">
+            </p>
+            <p>
+                <label>до:</label>
+                <input type="number" name="year_to" value="{{ p_year_to }}">
+            </p>
+
+            <h3>Фильтр по высоте</h3>
+            <p>
+                <label>от:</label>
+                <input type="number" step="0.01" name="height_from" value="{{ p_height_from }}">
+            </p>
+            <p>
+                <label>до:</label>
+                <input type="number" step="0.01" name="height_to" value="{{ p_height_to }}">
+            </p>
+
+            <h3>Сортировка</h3>
+            <p>
+                по столбцу {{ macros.render_select(sort_list, len, sort_column, "sort_column") }}
+            </p>
+            <p>
+                по убыванию? <input type="checkbox" name="direct" {{ checked_direct }}>
+            </p>
+            <p>
+                <input type="submit" name="submit" value="Показать">
+                <input type="submit" name="clear" value="Очистить">
+            </p>
+        </form>
+    </div>
+
+    <div class="right-panel">
+        <div class="table-block">
+            <h3>Самые высокие здания и сооружения</h3>
+            {{ macros.render_table(df_buildings) }}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
