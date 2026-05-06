@@ -14,8 +14,29 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 def draw_chart(df, title, out_path):
     plt.figure(figsize=(9, 3))
-    plt.plot(df[title], df["Минимальная высота"], marker="o", linestyle="")
+    plt.plot(
+        df[title],
+        df["Минимальная высота"],
+        marker="o",
+        linestyle="",
+        label="Минимальная высота",
+    )
+    plt.plot(
+        df[title],
+        df["Средняя высота"],
+        marker="o",
+        linestyle="",
+        label="Средняя высота",
+    )
+    plt.plot(
+        df[title],
+        df["Максимальная высота"],
+        marker="o",
+        linestyle="",
+        label="Максимальная высота",
+    )
     plt.xticks(fontsize=8, rotation=30, ha="right")
+    plt.legend(fontsize=8)
     plt.gca().spines["top"].set_visible(False)
     plt.gca().spines["right"].set_visible(False)
     plt.tight_layout()
